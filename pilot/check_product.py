@@ -46,3 +46,6 @@ if TYPE_CHECKING:
     api.get_v1_product(skip="one")  # type: ignore[arg-type]
     rows[0].missing  # type: ignore[attr-defined]
     api.get_v1_product()[0].code2.upper()  # type: ignore[union-attr]
+    wrong: str = api.get_v1_product()  # type: ignore[assignment]
+    ProductsProductResponse(code2=123)  # type: ignore[arg-type]
+    client.call_api()  # type: ignore[call-arg]

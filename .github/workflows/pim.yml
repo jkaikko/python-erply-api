@@ -1,0 +1,31 @@
+name: PIM contract
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+      - run: uv sync --locked --group generator --group typing
+      - name: Compare upstream with the reviewed contract
+        run: |
+          set -o pipefail
+          make update-specs 2>&1 | tee drift.txt
+          git diff --exit-code specs/pim.contract
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pim-drift
+          path: drift.txt
+      - run: make check-generated
+      - run: .venv/bin/python -m unittest discover -s pilot
+      - run: .venv/bin/mypy --strict pilot/select_product.py pilot/update_specs.py pilot/test_contract.py
+      - run: .venv/bin/python -m unittest discover
+      - run: make check-wheel

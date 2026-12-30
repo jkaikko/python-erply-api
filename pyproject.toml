@@ -11,10 +11,18 @@ authors = [{name = "Priit Laes", email = "plaes@plaes.org"}]
 license = "BSD-3-Clause"
 license-files = ["LICENSE", "AUTHORS"]
 requires-python = ">=3.13"
-dependencies = ["requests"]
+dependencies = ["requests", "urllib3>=2.1,<3", "python-dateutil>=2.8.2", "pydantic>=2", "typing-extensions>=4.7.1"]
 
 [dependency-groups]
 dev = ["requests-mock"]
+generator = ["openapi-generator-cli==7.14.0", "jdk4py==25.0.5.1"]
+typing = ["mypy==2.5.0"]
 
 [tool.setuptools]
 py-modules = ["erply_api"]
+
+packages = ["erply_pim", "erply_pim.api", "erply_pim.models"]
+package-dir = {erply_pim = "erply/generated/erply_pim"}
+
+[tool.setuptools.package-data]
+erply_pim = ["py.typed"]

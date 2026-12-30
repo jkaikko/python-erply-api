@@ -1,0 +1,15 @@
+[pim]
+url = "https://api-pim-eu10.erply.com/documentation/swagger/doc.json"
+version = "1.143.24"
+sha256 = "a6d5d7dc77c505f49642ee4da48ff05ffacf5bf9eae18f8ccaf8637ec1567398"
+operations = ["GET /v1/product"]
+normalizations = [
+    "X-Total-Count uint becomes integer with minimum zero",
+    "Omit service prose and unrelated tags from generated code",
+    "Parse JSON fractions as Decimal and accept strict Decimal or integer for product numbers",
+]
+
+[generator]
+version = "7.14.0"
+language = "python"
+properties = "packageName=erply_pim,hideGenerationTimestamp=true"

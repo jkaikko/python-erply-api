@@ -1,16 +1,20 @@
 # PIM product read pilot
 
-On Linux with uv and Python 3, run from the client checkout.
+On Linux with uv, run from the client checkout.
 
 ```sh
-curl -fsSL https://api-pim-eu10.erply.com/documentation/swagger/doc.json -o /tmp/erply-pim.json
-sh pilot/run.sh /tmp/erply-pim.json
+uv sync --locked --group generator --group typing
+make update-specs
+make generate
+make check-generated
+.venv/bin/python -m unittest discover -s pilot
+.venv/bin/mypy --strict pilot/select_product.py pilot/update_specs.py pilot/test_contract.py
+.venv/bin/python -m unittest discover
+make check-wheel
 ```
 
-The input digest pins EU10 version 1.143.24. Keep the original file outside Git pending redistribution review. The script needs package access. It makes no Erply calls. It selects GET /v1/product and five referenced definitions, assigns the absent operation ID, generates synchronous Python twice, compares package sources, builds a wheel and tests an isolated consumer. The application environment stays unchanged.
+Only update-specs retrieves the [EU10 Swagger contract](https://api-pim-eu10.erply.com/documentation/swagger/doc.json). Keep specs/pim.json out of Git pending redistribution review. A matching fetch also refreshes the tracked field inventory. A mismatch saves a separate candidate, reports changes and fails without replacing the input. Review the original and the diff before changing the version and digest in specs/manifest.toml. The weekly workflow reports changes once on the default branch. It cannot publish updates.
 
-OpenAPI Generator 7.14.0 is a candidate pending sandbox parity. The Swagger converter crashed on the unsigned total header. Mapping it to integer with minimum zero preserves its meaning. The generated packaging placeholder NoLicense failed setuptools validation. Removing it confers no redistribution rights. The generated runtime requires urllib3, python-dateutil, pydantic and typing-extensions. The two generations compare source files only. Tool and dependency locks belong in S4.
+Generation and comparison run offline with the prepared environment and verified snapshot. The application wheel builds from committed sources without the generator or the snapshot. Its erply_pim import avoids the existing Django erply package in both applications. Treat erply/generated/erply_pim as disposable. Edit the selection and normalization steps and regenerate. The consumer check builds via sdist, installs locked dependencies outside the checkout and verifies imports, HTTP serialization and type errors. No live account calls are made.
 
-The stock decoder rounded 1.234567890123456789 to 1.2345678901234567. Mapping number to Decimal with the CLI left the float annotation intact. The pilot adjusts both JSON decoding and generated response annotations. Keep the strict integer alternative for JSON integers. Verify outbound decimal encoding separately before writes. The schema allows absent IDs, so consumers must check identity before matching. The generated filter accepts a string and cannot validate the filter grammar.
-
-The alternative openapi-python-client 0.30.0 rejected this Swagger 2 input because it requires OpenAPI 3. No account host is inferred from EU10. Live EAN and paging parity, expiry, retry and redirect behavior are still open.
+OpenAPI Generator 7.14.0 remains provisional. The converter crashed on uint. The generated decoder rounded 1.234567890123456789 to 1.2345678901234567. CLI number mapping alone left float annotations intact, so the read pilot changes both the JSON decoder and generated response types. Verify outbound decimal encoding separately before writes. Product IDs are optional and the filter accepts a string without validating grammar. The alternative openapi-python-client 0.30.0 rejected Swagger 2. Live EAN and paging parity, expiry, retry and redirect behavior are still open.
