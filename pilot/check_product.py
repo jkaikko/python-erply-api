@@ -1,9 +1,10 @@
 """Exercise the installed pilot wheel without contacting Erply."""
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, assert_type
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+from erply_client import Session
 from erply_pim import ApiClient, Configuration
 from erply_pim.api.products_api import ProductsApi
 from erply_pim.models.products_product_response import ProductsProductResponse
@@ -42,6 +43,8 @@ with patch.object(client.rest_client.pool_manager, "request") as send:
         raise AssertionError("invalid product ID accepted")
 
 if TYPE_CHECKING:
+    session = Session("123", "test", "synthetic", "eu10")
+    assert_type(session.products(), ProductsApi)
     # Strict mypy reports unused ignores if the wheel loses these constraints.
     api.get_v1_product(skip="one")  # type: ignore[arg-type]
     rows[0].missing  # type: ignore[attr-defined]

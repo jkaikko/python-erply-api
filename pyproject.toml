@@ -21,8 +21,17 @@ typing = ["mypy==2.5.0"]
 [tool.setuptools]
 py-modules = ["erply_api"]
 
-packages = ["erply_pim", "erply_pim.api", "erply_pim.models"]
+packages = ["erply_client", "erply_pim", "erply_pim.api", "erply_pim.models"]
 package-dir = {erply_pim = "erply/generated/erply_pim"}
 
 [tool.setuptools.package-data]
 erply_pim = ["py.typed"]
+erply_client = ["py.typed"]
+
+[tool.mypy]
+mypy_path = "erply/generated"
+strict = true
+
+[[tool.mypy.overrides]]
+module = "erply_pim.*"
+follow_imports = "silent"

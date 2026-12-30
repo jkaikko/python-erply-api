@@ -26,6 +26,6 @@ jobs:
           path: drift.txt
       - run: make check-generated
       - run: .venv/bin/python -m unittest discover -s pilot
-      - run: .venv/bin/mypy --strict pilot/select_product.py pilot/update_specs.py pilot/test_contract.py
+      - run: make typecheck
       - run: .venv/bin/python -m unittest discover
       - run: make check-wheel

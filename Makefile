@@ -8,3 +8,13 @@ generate check-generated:
 
 check-wheel:
 	sh pilot/check_wheel.sh
+
+.PHONY: test-sandbox typecheck test
+test-sandbox:
+	uv run --locked python -m tests.sandbox
+
+typecheck:
+	uv run --locked --group typing mypy erply_client tests/sandbox.py pilot/select_product.py pilot/update_specs.py pilot/test_contract.py
+
+test:
+	uv run --locked python -m unittest discover

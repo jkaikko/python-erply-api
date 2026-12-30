@@ -37,3 +37,30 @@ Usage
     for page in response:
         for product in page:
             print (product)
+
+Swagger branch checks
+=====================
+
+Run ``make test``, ``make typecheck`` and ``make check-wheel`` for offline
+checks. See `the pilot guide <pilot/README.md>`_ for regeneration.
+The installed ``erply_client.Session`` provides a generated ``products()``
+client for the EU10 read pilot. Use one session per account and worker.
+The Django applications still use the legacy module.
+
+Sandbox preflight
+-----------------
+
+``make test-sandbox`` is a live, opt-in Linux command. Export the four
+variables listed in ``tests/sandbox.env.example`` from a private environment.
+Use a numeric sandbox account code. Set the region to the cluster label
+from the back-office URL, as described in
+`Erply's sandbox guide <https://wiki.erply.com/article/504-sandbox-accounts>`_
+(t10, t2 or p2-sb). Do not store credentials in the checkout.
+
+The command locks runs for the local user, authenticates at the account's
+HTTPS API and requires the returned login URL to match the cluster and
+account exactly. It checks for nonempty warehouse, VAT, customer group,
+address type, product group and currency results. It stops with a nonzero
+exit even after successful reads until the account-specific PIM endpoint,
+fixture IDs and domain workflows are verified. No writes or payments are
+enabled. Cleanup and ownership checks currently use synthetic tests only.
