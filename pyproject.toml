@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erplyapi"
+version = "0.2026.12.30"
+description = "Python wrapper for Erply API"
+readme = "README.rst"
+authors = [{name = "Priit Laes", email = "plaes@plaes.org"}]
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "AUTHORS"]
+requires-python = ">=3.13"
+dependencies = ["requests"]
+
+[dependency-groups]
+dev = ["requests-mock"]
+
+[tool.setuptools]
+py-modules = ["erply_api"]

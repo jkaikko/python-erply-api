@@ -8,6 +8,17 @@ Build Status
 .. image:: https://travis-ci.org/plaes/python-erply-api.svg?branch=master
     :target: https://travis-ci.org/plaes/python-erply-api
 
+Installation
+============
+
+From a checkout with Python 3.13 or newer, run ``python -m pip install .``.
+
+For development with uv, run::
+
+    uv sync --locked
+    uv run python -m unittest discover
+    uv build
+
 Usage
 =====
 .. code:: python
